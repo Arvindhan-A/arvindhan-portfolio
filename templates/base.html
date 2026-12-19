@@ -9,7 +9,11 @@
         (function () {
             var root = document.documentElement;
             var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            root.setAttribute('data-theme', localStorage.getItem('theme') || (dark ? 'midnight' : 'light'));
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            // Saved names from older versions of the site no longer have any styles.
+            var known = ['light', 'jetblack', 'midnight', 'rose'].indexOf(saved) !== -1;
+            root.setAttribute('data-theme', known ? saved : (dark ? 'midnight' : 'light'));
             root.classList.add('js');
         })();
     </script>

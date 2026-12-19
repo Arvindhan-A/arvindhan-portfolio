@@ -27,7 +27,7 @@
     </div>
 
     <div class="meta-row" data-reveal>
-        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">{{ project.role }}</span></div>
+        {% if project.role %}<div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">{{ project.role }}</span></div>{% endif %}
         <div class="meta-item"><span class="meta-label">Status</span><span class="meta-value">{{ project.status }}</span></div>
         {% if project.cofounder %}
         <div class="meta-item"><span class="meta-label">Co-founder</span><span class="meta-value">{{ project.cofounder }}</span></div>
@@ -35,10 +35,12 @@
     </div>
 
     <div class="detail-actions" data-reveal>
+        {% if not project.link_down %}
         <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="btn" data-magnetic>
             Visit {{ project.name }}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
         </a>
+        {% endif %}
         <div class="pills">
             {% for t in project.tech %}<span class="tech-pill">{{ t }}</span>{% endfor %}
         </div>
@@ -86,6 +88,10 @@
                     {% for p in all_projects %}{% if p.slug != project.slug %}
                     <a href="/project/{{ p.slug }}" class="toc-link">{{ p.name }}</a>
                     {% endif %}{% endfor %}
+                </nav>
+                <div class="toc-label" style="margin-top:1.5rem">Project inquiries</div>
+                <nav class="toc-nav" aria-label="Project inquiries">
+                    <a href="mailto:info@arvindhan.com" class="toc-link">info@arvindhan.com</a>
                 </nav>
             </div>
         </aside>

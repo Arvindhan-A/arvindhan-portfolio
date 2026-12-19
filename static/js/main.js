@@ -11,21 +11,30 @@
     const themeBtn = document.getElementById('theme-btn');
     const themeMeta = document.querySelector('meta[name="theme-color"]');
 
+    function saveTheme(theme) {
+        try { localStorage.setItem('theme', theme); } catch { /* storage blocked: the theme just won't persist */ }
+    }
+
     function setTheme(theme) {
         root.setAttribute('data-theme', theme);
         // Project pages tint the phone's browser bar with their own colour.
         const projectColor = document.body.classList.contains('project-page')
             ? getComputedStyle(document.body).getPropertyValue('--project').trim()
             : '';
-        themeMeta.content = projectColor || THEME_COLORS[theme] || THEME_COLORS.light;
+        themeMeta.content = projectColor || THEME_COLORS[theme];
         document.querySelectorAll('[data-theme-option]').forEach(option => {
-            option.classList.toggle('is-active', option.dataset.themeOption === theme);
+            const active = option.dataset.themeOption === theme;
+            option.classList.toggle('is-active', active);
+            option.setAttribute('aria-pressed', String(active));
         });
     }
 
     // New theme spreads in a circle from the theme button.
+    let themeTransition = null;
     function switchTheme(theme) {
-        localStorage.setItem('theme', theme);
+        if (theme === root.getAttribute('data-theme')) return;
+        saveTheme(theme);
+        themeTransition?.skipTransition();
         if (!document.startViewTransition || reduceMotion.matches) {
             setTheme(theme);
             return;
@@ -37,16 +46,22 @@
 
         root.classList.add('vt-theme');
         const transition = document.startViewTransition(() => setTheme(theme));
+        themeTransition = transition;
         transition.ready.then(() => {
             root.animate(
                 { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
                 { duration: 700, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
             );
         }).catch(() => {});
-        transition.finished.finally(() => root.classList.remove('vt-theme'));
+        transition.finished.finally(() => {
+            if (themeTransition !== transition) return; // a newer switch owns the class now
+            themeTransition = null;
+            root.classList.remove('vt-theme');
+        });
     }
 
-    setTheme(root.getAttribute('data-theme'));
+    // Anything the head script let through that isn't a current theme falls back to light.
+    setTheme(THEME_COLORS[root.getAttribute('data-theme')] ? root.getAttribute('data-theme') : 'light');
     document.querySelectorAll('[data-theme-option]').forEach(option => {
         option.addEventListener('click', () => {
             themeMenu.hidePopover();

@@ -164,25 +164,33 @@ p { text-wrap: pretty; }
 }
 .theme-menu {
     position: fixed; inset: 80px max(1.5rem, calc((100% - var(--w)) / 2 + 0.5rem)) auto auto;
-    margin: 0; min-width: 170px; padding: 8px;
+    margin: 0; max-width: calc(100vw - 2rem); padding: 8px;
+    grid-template-columns: repeat(4, 1fr); gap: 2px; /* not on :popover-open, or it stacks vertically while fading out */
     color: var(--text-1); background: var(--surface);
     border: 1px solid var(--border-accent); border-radius: var(--r-md);
     box-shadow: var(--sh-dropdown);
 }
-.theme-menu:popover-open { display: flex; flex-direction: column; gap: 2px; }
+.theme-menu:popover-open { display: grid; }
 .theme-opt {
     display: flex; align-items: center; gap: 10px; width: 100%;
     padding: 8px 10px; border-radius: var(--r-sm); border: 0; background: none;
     font: 500 0.875rem var(--sans); color: var(--text-2); text-align: left; cursor: pointer;
+    white-space: nowrap;
     transition: background 0.2s, color 0.2s;
+}
+/* Phones: dot above the name, so all four still fit on one row. */
+@media (max-width: 520px) {
+    .theme-menu { inset-inline: 1rem; width: auto; }
+    .theme-opt { flex-direction: column; gap: 6px; padding-inline: 4px; font-size: 0.75rem; text-align: center; }
 }
 .theme-opt:hover { background: var(--nav-bg); color: var(--text-1); }
 .theme-opt.is-active { color: var(--accent); font-weight: 600; }
-.theme-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-accent); }
+.theme-opt.is-active .theme-dot { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-dot { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(128, 128, 128, 0.6); }
 .t-light { background: #f8f7f4; }
 .t-jetblack { background: #0b1919; border-color: #3fdcc0; }
 .t-midnight { background: #0c0e1a; border-color: #9d8cff; }
-.t-rose { background: #f9f3f0; border-color: #c4321f; }
+.t-rose { background: #f2b5bd; }
 
 .mobile-menu {
     position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
@@ -238,6 +246,13 @@ p { text-wrap: pretty; }
     font-size: min(calc((min(var(--w), 100vw) - 2 * var(--pad)) / 4.9), 30svh);
     line-height: 1.02; letter-spacing: -0.02em; white-space: nowrap;
     margin-top: 0.1em; user-select: none;
+    /* Keeps the name readable over the dot field: a halo in the page colour clears the dots
+       from around each letter, then a soft drop shadow lifts it. Set on the h1 rather than
+       as text-shadow so the letters' clip boxes don't crop it while they rise. */
+    filter:
+        drop-shadow(0 0 0.025em var(--bg))
+        drop-shadow(0 0 0.08em var(--bg))
+        drop-shadow(0 0.03em 0.05em rgb(0 0 0 / 0.2));
 }
 .ch { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; text-align: center; will-change: translate; }
 .ch > span {

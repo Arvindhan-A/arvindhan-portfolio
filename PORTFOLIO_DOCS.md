@@ -134,7 +134,7 @@ The portfolio includes a theme switcher with 39 themes. Each theme redefines the
 ```
 Title: ARVINDHAN
 Tagline: PHYSICS. CODE. INNOVATION.
-Description: Class 12 Student @ Sandipani Vidyalaya | IoT Systems Engineer | Full-Stack Developer
+Description: Class 12 Student | IoT Systems Engineer | Full-Stack Developer
 CTA Primary: VIEW_WORK
 CTA Secondary: CONTACT_ME
 ```
@@ -143,7 +143,7 @@ CTA Secondary: CONTACT_ME
 
 #### Bio
 ```
-I am a Class 12 student at Sandipani Vidyalaya, formerly achieving academic excellence at Jawahar Vidyalaya (up to Class 10). My work lies at the intersection of Condensed Matter Physics and Embedded Systems. I don't just learn theory; I apply it to build integrated IoT solutions, from environmental drone payloads to secure communication platforms.
+I am a Class 12 student, formerly achieving academic excellence at Jawahar Vidyalaya (up to Class 10). My work lies at the intersection of Condensed Matter Physics and Embedded Systems. I don't just learn theory; I apply it to build integrated IoT solutions, from environmental drone payloads to secure communication platforms.
 
 My journey began with a curiosity about the fundamental laws of the universe. This drove me to explore how physics principles govern electronics. Today, I actively research topics like Quantum Mechanics and Thermodynamics while prototyping practical hardware solutions.
 ```
@@ -165,7 +165,7 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
 #### Timeline (LOG_HISTORY)
 | Year | Event | Description |
 |------|-------|-------------|
-| 2025-2026 (Current) | Class 12: Physics & Innovation | Studying at Sandipani Vidyalaya. Focusing on core Physics/Math fundamentals. Building advanced electronics prototypes and preparing for Olympiads. |
+| 2025-2026 (Current) | Class 12: Physics & Innovation | Studying in Class 12. Focusing on core Physics/Math fundamentals. Building advanced electronics prototypes and preparing for Olympiads. |
 | 2026 | IITM Electronic Systems | Completed the IITM Online Course on Electronic Systems (6-week intensive). Focused on embedded system design, circuit analysis, and hardware-software integration. |
 | 2025 | IITM Data Science | Completed the IITM Data Science Course (6-week intensive). Gained proficiency in statistical modeling, data visualization, and Python-based analytics. |
 | 2025 | GAIA Sentinel Win | Winner (1st Place): School Project Competition for GAIA Sentinel (IoT Drone System). Developed OOP Python projects and basic hardware prototypes. |
@@ -175,7 +175,7 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
 
 ### Projects Section (MISSIONS.PY)
 
-8 Projects:
+7 Projects:
 
 1. **C12 Tracker**
    - Category: EdTech
@@ -212,21 +212,14 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
    - Achievements: SELF-HOSTED APPS
    - URL: https://deploy.gaiasentinel.online
 
-6. **Sandipani Vidyalaya**
-   - Category: School Management
-   - Description: Complete school website rebuild with parent portals, teacher dashboards, attendance tracking, homework assignments, and fee management.
-   - Tech: Django, PostgreSQL, React, PushNotifications, EmailJS
-   - Achievements: V2 REBUILD
-   - URL: https://sandipani2.gaiasentinel.online
-
-7. **Sri Krishna's Store**
+6. **Sri Krishna's Store**
    - Category: Business Management
    - Description: Billing and inventory system for textile enterprises with invoice generation, stock tracking, customer management, and financial reporting.
    - Tech: Flask, PostgreSQL, React, QRCode, Stripe, PDFKit
    - Achievements: TEXTILE BILLING
    - URL: https://srikrishnas.store
 
-8. **Transfer**
+7. **Transfer**
    - Category: File Transfer
    - Description: Fast, secure file transfer optimized for GAIA sensor datasets with resumable uploads, end-to-end encryption, and transfer analytics.
    - Tech: Node.js, SocketIO, Multer, AWS S3, CryptoJS
@@ -258,12 +251,11 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
 5. **Database Management**: Designing efficient schemas and managing data flow with PostgreSQL and Supabase.
 6. **Object-Oriented Programming**: Writing clean, modular, and reusable code using advanced OOP principles in Python.
 
-#### CERTIFICATIONS (5 items)
+#### CERTIFICATIONS (4 items)
 1. **IITM ELECTRONIC SYSTEMS (6-WK)**: Intensive course on circuit design, op-amps, and embedded logic.
 2. **IITM DATA SCIENCE (6-WK)**: Comprehensive training in statistics, ML algorithms, and data viz.
 3. **HINDI PROFICIENCY**: Certified competency in Hindi language studies and formal communication.
 4. **COMPUTER SCIENCE BASICS**: Certified foundation in algorithms, system architecture, and computational logic.
-5. **TECH TEAM - SANDIPANI VIDYALAYA**: Official member of the school tech committee, managing digital systems and technical event logistics.
 
 #### CREATIVE_MODULES (1 item)
 - **Global Art Certification**: 5+ years of dedicated training in visual arts at Global Art. Completed multiple advanced courses in sketching, color theory, and digital composition.

@@ -1,6 +1,16 @@
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, redirect, request
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(__name__)
+# Behind cloudflared: trust its forwarded scheme so generated URLs use https.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+
+
+@app.before_request
+def redirect_www():
+    if request.host.startswith('www.'):
+        return redirect(request.url.replace('://www.', '://', 1), code=301)
+
 
 projects = [
     {
@@ -67,8 +77,8 @@ projects = [
         "name": "Gaia Transfer",
         "tag": "FILE TRANSFER",
         "image": "img/transfer.webp",
-        "color": "#5a24e6", "ink": "#ffffff", "highlight": "#ffb3ec",
-        "accent_light": "#5a24e6", "accent_dark": "#b89cff",
+        "color": "#d6d8dc", "ink": "#16171a", "highlight": "#000000",
+        "accent_light": "#1b1c1f", "accent_dark": "#c9ccd2",
         "url": "https://transfer.gaiasentinel.online",
         "desc": "Send files browser-to-browser. No server stores anything. AES-256 encrypted, peer-to-peer.",
         "long_desc": "Every file transfer service uploads your file to their server first. We don't. Your file is AES-256 encrypted in your browser before it even leaves your device. The connection between sender and receiver is peer-to-peer through WebRTC — direct browser to browser. We literally cannot see your files.\n\nNo account needed for quick transfers. You get a word-pair code (like 'blue-elephant'), share it with the person you're sending to, they enter it, and the file transfers directly. If you want an account, you get a custom @username, contact list, and transfer history.\n\nThree modes: Guest (instant, no sign-up), Login (permanent code, history), Sign Up (free account, custom username).",
@@ -148,6 +158,45 @@ projects = [
         "role": "Original architect",
         "status": "Live — Legacy platform",
     },
+    {
+        "slug": "hey-gaia",
+        "name": "Hey Gaia",
+        "tag": "SMART HOME",
+        "image": "img/heygaia.webp",
+        "color": "#5b2bd9", "ink": "#ffffff", "highlight": "#ffd84d",
+        "accent_light": "#5b2bd9", "accent_dark": "#b69cff",
+        "url": "https://heygaia.gaiasentinel.online",
+        "link_down": True,
+        "desc": "Raspberry Pi-powered voice assistant for smart home control.",
+        "long_desc": "Hey Gaia is a Raspberry Pi-powered voice assistant for smart home control, with natural language processing, GAIA sensor integration, and custom automation routines.",
+        "features": [
+            "Voice control for the smart home",
+            "Natural language processing",
+            "GAIA sensor integration",
+            "Custom automation routines",
+        ],
+        "tech": ["Raspberry Pi", "Whisper", "OpenAI", "Flask", "MQTT", "HomeAssistant"],
+        "status": "Voice AI assistant",
+    },
+    {
+        "slug": "music",
+        "name": "Music",
+        "tag": "MUSIC",
+        "image": "img/music.webp",
+        "color": "#c01f5a", "ink": "#ffffff", "highlight": "#ffe14d",
+        "accent_light": "#c01f5a", "accent_dark": "#ff8fb8",
+        "url": "https://music.gaiasentinel.online",
+        "desc": "Music streaming with playlist curation and lofi coding sessions.",
+        "long_desc": "A music streaming service with playlist curation, lofi coding sessions, offline caching, and Study Companion integration for focused development.",
+        "features": [
+            "Playlist curation",
+            "Lofi coding sessions",
+            "Offline caching",
+            "Study Companion integration",
+        ],
+        "tech": ["Node.js", "Spotify API", "React", "PWA", "WebAudioAPI"],
+        "status": "Live — Streaming service",
+    },
 ]
 
 
@@ -192,7 +241,7 @@ skills = [
     {
         "name": "HTML5", "slug": "html5", "cat": "Frontend",
         "desc": "Semantic structure for modern web.",
-        "long_desc": "Every project starts with clean HTML. Semantic markup, accessibility, and structure. From the Sandipani Vidyalaya school website to Sri Krishna Enterprises — all hand-written HTML, no bloated frameworks.",
+        "long_desc": "Every project starts with clean HTML. Semantic markup, accessibility, and structure. From Gaia Sentinel to Sri Krishna Enterprises — all hand-written HTML, no bloated frameworks.",
         "used_in": ["sandipani", "sri-krishna", "gaia-sentinel"],
         "details": ["Semantic HTML5 elements", "Form design and validation", "SEO-friendly markup", "Jinja2 templating with Flask"],
     },
@@ -234,8 +283,8 @@ skills = [
     {
         "name": "Git/GitHub", "slug": "git", "cat": "DevOps",
         "desc": "Version control and collaboration.",
-        "long_desc": "Every project lives on GitHub. Branches, pull requests, proper commit messages. For collaborative projects like Sandipani Vidyalaya (with Abinaav), we coordinate through GitHub. Gaia Cloud integrates with GitHub for auto-deployment.",
-        "used_in": ["sandipani"],
+        "long_desc": "Every project lives on GitHub. Branches, pull requests, proper commit messages. For collaborative projects like Sri Krishna Enterprises (with Abinaav), we coordinate through GitHub. Gaia Cloud integrates with GitHub for auto-deployment.",
+        "used_in": ["gaia-sentinel", "sri-krishna", "deploy"],
         "details": ["Branch-based workflow with pull requests", "GitHub integration for CI/CD (Gaia Cloud)", "Collaborative development with teammates", "Proper commit history and documentation"],
     },
 ]
@@ -248,7 +297,6 @@ def index():
         "IITM Data Science (6-week intensive)",
         "Hindi Proficiency Certification",
         "Computer Science Basics",
-        "Tech Team Member — Sandipani Vidyalaya",
         "Global Art Certification (5+ years)",
     ]
     books = [
@@ -267,12 +315,6 @@ def index():
             "title": "Secretary — Chennai Chapter",
             "badge": "Leadership",
             "desc": "I run operations for the Chennai chapter — coordinating workshops, managing outreach, and getting more students hands-on with robotics. Bridge The Gap works to make robotics education accessible to students who wouldn't otherwise get the chance.",
-        },
-        {
-            "org": "Sandipani Vidyalaya",
-            "title": "Tech Team Member",
-            "badge": "School",
-            "desc": "Official member of the school tech committee. I manage digital systems, handle technical logistics for events, and built the school's official website.",
         },
     ]
     timeline = [
