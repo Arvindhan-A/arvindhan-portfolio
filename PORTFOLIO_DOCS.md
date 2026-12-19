@@ -406,3 +406,9 @@ arvindhan-portfolio/
 ---
 
 *Document generated from portfolio source code.*
+## Serving & Performance (Dec 2026)
+
+- Served by gunicorn as `--workers 1 --threads 4` (systemd unit `/etc/systemd/system/flaskapp.service`). The app only reads module-level data, so threads are safe.
+- Static URLs built with `url_for('static', ...)` get `?v=<file mtime>` automatically (`static_version` in `app.py`). Versioned requests are sent with `Cache-Control: public, max-age=31536000, immutable`; unversioned ones with `max-age=86400`. Always reference static files through `url_for` so edits bust the cache.
+- Project screenshots get `width`/`height` attributes from their file headers (`image_size` in `app.py`), so the layout does not jump while they load.
+- The viewport uses `viewport-fit=cover`; CSS keeps content clear of notches and the home bar with `--safe-t`, `--safe-b`, `--safe-x` (env(safe-area-inset-*)).

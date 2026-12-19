@@ -82,7 +82,7 @@
                     </div>
                     <div class="shot" data-tilt data-vt-shot="{{ p.slug }}">
                         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ domain }}</span></div>
-                        <img src="{{ url_for('static', filename=p.image) }}" alt="Screenshot of {{ p.name }}"{% if not loop.first %} loading="lazy"{% endif %}>
+                        <img src="{{ url_for('static', filename=p.image) }}" alt="Screenshot of {{ p.name }}"{% if p.image_size %} width="{{ p.image_size[0] }}" height="{{ p.image_size[1] }}"{% endif %}{% if not loop.first %} loading="lazy"{% endif %} decoding="async">
                     </div>
                 </a>
             </li>
@@ -244,5 +244,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/field.js', v='2') }}" defer></script>
+<script src="{{ url_for('static', filename='js/field.js') }}" defer></script>
 {% endblock %}

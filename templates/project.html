@@ -22,7 +22,7 @@
 <article class="detail wrap">
     <div class="shot shot-large" data-tilt data-vt-shot="{{ project.slug }}">
         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ project.url | replace('https://','') | replace('http://','') }}</span></div>
-        <img src="{{ url_for('static', filename=project.image) }}" alt="Screenshot of {{ project.name }}" fetchpriority="high" decoding="sync">
+        <img src="{{ url_for('static', filename=project.image) }}" alt="Screenshot of {{ project.name }}"{% if project.image_size %} width="{{ project.image_size[0] }}" height="{{ project.image_size[1] }}"{% endif %} fetchpriority="high" decoding="sync">
         <span id="vt-shot-end"></span>
     </div>
 

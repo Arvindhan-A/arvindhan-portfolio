@@ -1,9 +1,62 @@
+import os
+import struct
+
 from flask import Flask, render_template, abort, redirect, request
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(__name__)
 # Behind cloudflared: trust its forwarded scheme so generated URLs use https.
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+
+
+STATIC_DIR = os.path.join(app.root_path, 'static')
+
+
+@app.url_defaults
+def static_version(endpoint, values):
+    """Stamp static URLs with the file's mtime, so they can be cached for a year
+    and still change the moment the file does (no restart needed)."""
+    if endpoint != 'static' or 'filename' not in values:
+        return
+    try:
+        values['v'] = int(os.stat(os.path.join(STATIC_DIR, values['filename'])).st_mtime)
+    except OSError:
+        pass
+
+
+@app.after_request
+def static_cache_headers(response):
+    if request.endpoint == 'static' and response.status_code in (200, 304):
+        response.cache_control.public = True
+        if request.args.get('v'):
+            response.cache_control.max_age = 31536000
+            response.cache_control.immutable = True
+        else:
+            response.cache_control.max_age = 86400
+        response.cache_control.no_cache = None
+    return response
+
+
+def image_size(filename):
+    """(width, height) of a WebP or PNG in static/, read from its header; None if unknown."""
+    try:
+        with open(os.path.join(STATIC_DIR, filename), 'rb') as f:
+            head = f.read(32)
+    except OSError:
+        return None
+    if head[:8] == b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II', head[16:24])
+    if head[:4] == b'RIFF' and head[8:12] == b'WEBP':
+        chunk = head[12:16]
+        if chunk == b'VP8X':
+            return (int.from_bytes(head[24:27], 'little') + 1, int.from_bytes(head[27:30], 'little') + 1)
+        if chunk == b'VP8 ':
+            w, h = struct.unpack('<HH', head[26:30])
+            return (w & 0x3FFF, h & 0x3FFF)
+        if chunk == b'VP8L':
+            bits = int.from_bytes(head[21:25], 'little')
+            return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    return None
 
 
 @app.before_request
@@ -221,6 +274,7 @@ for project in projects:
     project["title_lines"] = title_lines(project["name"])
     project["accent_light_ink"] = readable_on(project["accent_light"])
     project["accent_dark_ink"] = readable_on(project["accent_dark"])
+    project["image_size"] = image_size(project["image"])
 
 
 skills = [
@@ -356,6 +410,5 @@ def skill_detail(slug):
 
 
 if __name__ == '__main__':
-    import os
     port = int(os.environ.get('PORT', 8082))
     app.run(host='0.0.0.0', port=port, debug=False)
