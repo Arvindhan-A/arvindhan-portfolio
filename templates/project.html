@@ -91,6 +91,31 @@
         </aside>
     </div>
 
+    {% if project.gallery %}
+    <section class="gallery" aria-labelledby="gallery-title" data-reveal>
+        <div class="gallery-head">
+            <h2 class="sec-label" id="gallery-title">Screenshots</h2>
+            {% if project.gallery_note %}<p class="gallery-note">{{ project.gallery_note }}</p>{% endif %}
+        </div>
+        <ul class="gallery-grid">
+            {% for g in project.gallery %}
+            <li class="gallery-item">
+                <a href="{{ url_for('static', filename=g.src) }}" class="gallery-link" data-gallery-index="{{ loop.index0 }}" data-caption="{{ g.screen }} &middot; {{ g.theme }} theme">
+                    <img src="{{ url_for('static', filename=g.src) }}" alt="{{ project.name }}: {{ g.screen }} screen in the {{ g.theme }} theme" width="1600" height="900" loading="lazy" decoding="async">
+                </a>
+                <p class="gallery-cap"><span>{{ g.screen }}</span><span class="gallery-theme" style="--swatch:{{ g.swatch }}">{{ g.theme }}</span></p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    <dialog class="lightbox" aria-label="Screenshot viewer">
+        <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+        <button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot">&lsaquo;</button>
+        <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>
+        <button type="button" class="lb-btn lb-next" aria-label="Next screenshot">&rsaquo;</button>
+    </dialog>
+    {% endif %}
+
     <a href="/project/{{ next_project.slug }}" class="next-card" data-spot data-reveal data-vt-band="{{ next_project.slug }}" style="--p:{{ next_project.color }}; --ink:{{ next_project.ink }}; --pop:{{ next_project.highlight }}">
         <span class="next-label">Next project</span>
         <span class="next-name"><span class="next-title" data-vt-title="{{ next_project.slug }}">{% for line in next_project.title_lines %}<span class="tline">{{ line }}</span> {% endfor %}</span>
@@ -99,3 +124,5 @@
     </a>
 </article>
 {% endblock %}
+
+{% block scripts %}{% if project.gallery %}<script src="{{ url_for('static', filename='js/gallery.js') }}" defer></script>{% endif %}{% endblock %}
