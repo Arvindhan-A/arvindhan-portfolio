@@ -87,7 +87,7 @@ projects = [
         "slug": "shxlxw-music",
         "name": "Shxlxw Music",
         "tag": "MUSIC",
-        "image": "img/shxlxw-music.webp",
+        "image": "img/shxlxw/home-rose.webp",
         "color": "#14090b", "ink": "#f4ebed", "highlight": "#ffa8b7",
         "accent_light": "#d80e2f", "accent_dark": "#ffa8b7",
         "url": "https://music.arvindhan.com",
