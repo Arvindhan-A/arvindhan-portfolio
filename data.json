@@ -104,12 +104,12 @@
       "url": "https://heygaia.gaiasentinel.online"
     },
     {
-      "title": "Music",
+      "title": "Shxlxw Music",
       "category": "Music Platform",
-      "description": "Music streaming service with playlist curation, lofi coding sessions, offline caching, and Study Companion integration for focused development.",
-      "tech": ["Node.js", "Spotify API", "React", "PWA", "WebAudioAPI"],
+      "description": "My own music streaming service: a native Android app (Kotlin, Jetpack Compose, Media3) and a web player on my home server, with synced lyrics, playlists and Chromecast.",
+      "tech": ["Kotlin", "Jetpack Compose", "Media3", "Node.js", "Navidrome", "Subsonic API"],
       "achievements": "STREAMING SERVICE",
-      "url": "https://music.gaiasentinel.online"
+      "url": "https://music.arvindhan.com"
     },
     {
       "title": "Platform",

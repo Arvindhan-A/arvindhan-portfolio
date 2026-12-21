@@ -198,12 +198,12 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
    - Achievements: VOICE AI ASSISTANT
    - URL: https://heygaia.gaiasentinel.online
 
-4. **Music**
+4. **Shxlxw Music**
    - Category: Music Platform
-   - Description: Music streaming service with playlist curation, lofi coding sessions, offline caching, and Study Companion integration for focused development.
-   - Tech: Node.js, Spotify API, React, PWA, WebAudioAPI
+   - Description: My own music streaming service: a native Android app (Kotlin, Jetpack Compose, Media3) and a web player on my home server, with synced lyrics, playlists and Chromecast.
+   - Tech: Kotlin, Jetpack Compose, Media3, Node.js, Navidrome, Subsonic API
    - Achievements: STREAMING SERVICE
-   - URL: https://music.gaiasentinel.online
+   - URL: https://music.arvindhan.com
 
 5. **Platform**
    - Category: Deployment Platform
