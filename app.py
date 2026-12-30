@@ -416,7 +416,7 @@ def index():
         "url": f"{SITE_URL}/",
         "description": "Class 12 student in Chennai building IoT systems, web platforms and Android apps.",
         "knowsAbout": ["Physics", "Internet of Things"] + [s["name"] for s in skills],
-        "sameAs": ["https://github.com/Arvindhan-A", "https://www.instagram.com/arvindwasfoundhere/"],
+        "sameAs": ["https://github.com/Arvindhan-A", "https://www.linkedin.com/in/arvindhan-arumugam", "https://www.instagram.com/arvindwasfoundhere/"],
     }
     return render_template('index.html',
         projects=projects, skills=skills, certs=certs,
