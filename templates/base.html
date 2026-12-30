@@ -9,18 +9,27 @@
         (function () {
             var root = document.documentElement;
             var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            root.setAttribute('data-theme', localStorage.getItem('theme') || (dark ? 'midnight' : 'light'));
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            root.setAttribute('data-theme', saved || (dark ? 'midnight' : 'light'));
             root.classList.add('js');
         })();
     </script>
     <title>{% block title %}Arvindhan &mdash; Physics. Code. Hardware.{% endblock %}</title>
     <meta name="description" content="{{ description }}">
+    <meta name="author" content="Arvindhan">
     <meta name="theme-color" content="#f8f7f4">
+    {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site_url }}{{ request.path }}">{% endif %}
+
+    <meta property="og:site_name" content="Arvindhan">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ self.title() | trim }}">
     <meta property="og:description" content="{{ description }}">
-    <meta property="og:url" content="{{ request.url }}">
-    <meta property="og:image" content="{{ url_for('static', filename='img/og.png', _external=True) }}">
+    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+    <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='img/og.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arvindhan: Physics. Code. Hardware.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
     <script src="{{ url_for('static', filename='js/transitions.js') }}"></script>
@@ -28,9 +37,8 @@
         {"prefetch": [{"where": {"href_matches": "/project/*"}, "eagerness": "moderate"}]}
     </script>
     {% block head %}{% endblock %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="preload" href="/static/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body{% block body_attrs %}{% endblock %}>
@@ -82,7 +90,7 @@
     <div class="wrap foot-inner">
         <div>
             <p class="foot-name">Arvindhan</p>
-            <p class="foot-sub">Physics. Code. Innovation.</p>
+            <p class="foot-sub">Physics. Code. Hardware.</p>
         </div>
         <a href="#content" class="foot-top">Back to top
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
