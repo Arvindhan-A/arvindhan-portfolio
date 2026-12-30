@@ -1,6 +1,67 @@
-from flask import Flask, render_template, abort
+import hashlib
+from functools import lru_cache
+from pathlib import Path
+
+from flask import Flask, Response, abort, render_template, request
 
 app = Flask(__name__)
+
+# One public address, whatever hostname the request came in on.
+SITE_URL = "https://arvindhan.com"
+STATIC = Path(app.static_folder)
+
+
+@lru_cache(maxsize=None)
+def file_version(filename):
+    """Short content hash, so a changed file gets a new URL and can be cached for a year."""
+    path = STATIC / filename
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10] if path.is_file() else None
+
+
+@app.url_defaults
+def add_file_version(endpoint, values):
+    if endpoint == "static" and "v" not in values:
+        version = file_version(values.get("filename", ""))
+        if version:
+            values["v"] = version
+
+
+def sized(image, width):
+    """img/a.webp -> img/a-800.webp"""
+    stem, _, ext = image.rpartition(".")
+    return f"{stem}-{width}.{ext}"
+
+
+def srcset(image):
+    """Smaller copy for phones and cards, full size for large screens."""
+    small = sized(image, 800)
+    full = f"{app.url_for('static', filename=image)} 1600w"
+    if not (STATIC / small).is_file():
+        return full
+    return f"{app.url_for('static', filename=small)} 800w, {full}"
+
+
+def thumb(image):
+    small = sized(image, 320)
+    return small if (STATIC / small).is_file() else image
+
+
+@app.context_processor
+def template_helpers():
+    return {"site_url": SITE_URL, "srcset": srcset, "thumb": thumb}
+
+
+@app.after_request
+def response_headers(response):
+    if response.status_code == 200 and request.endpoint == "static":
+        if "v" in request.args or request.path.startswith("/static/fonts/"):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif response.status_code == 200:
+        response.headers["Cache-Control"] = "public, max-age=0, s-maxage=300, must-revalidate"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 projects = [
     {
@@ -12,8 +73,8 @@ projects = [
         "accent_light": "#03733f", "accent_dark": "#4dffa0",
         "url": "https://gaiasentinel.online",
         "cofounder": "Abinaav K (Founder & Head of Engineering)",
-        "desc": "Environmental monitoring using IoT sensor networks. Custom hardware that reads air and water quality in real time and pushes alerts when things go bad.",
-        "long_desc": "Gaia Sentinel is an environmental intelligence platform we started as a school project. The idea was simple: traditional environmental monitoring is too slow. Lab tests take 48-72 hours. By the time you know there's contamination, the damage is done. We built sensor nodes that detect unsafe conditions in sub-second latency and alert you instantly.\n\nThe platform monitors PM2.5, PM10, NO2, carbon monoxide, TDS, pH, and water temperature. Data flows from hardware nodes through our Python/Flask backend into a real-time WebGL dashboard. We won first place at Robo Genesis in December 2025 for this.\n\nRight now we're working on a HEPA Purification Node — it doesn't just measure pollution, it actively cleans the air when thresholds are crossed. 100 cubic meters per hour, industrial-grade HEPA-13 filter with activated carbon.",
+        "desc": "Environmental monitoring using IoT sensor networks. Custom hardware reads air and water quality in real time and sends an alert when a reading turns unsafe.",
+        "long_desc": "Gaia Sentinel is an environmental intelligence platform we started as a school project. The idea was simple: conventional environmental monitoring is slow. Lab tests take 48-72 hours, and by the time contamination is confirmed the damage is done. We built sensor nodes that detect unsafe conditions in sub-second latency and alert you instantly.\n\nThe platform monitors PM2.5, PM10, NO2, carbon monoxide, TDS, pH, and water temperature. Data flows from hardware nodes through our Python/Flask backend into a real-time WebGL dashboard. We won first place at Robo Genesis in December 2025 for this.\n\nRight now we're working on a HEPA Purification Node — it doesn't just measure pollution, it actively cleans the air when thresholds are crossed. 100 cubic meters per hour, industrial-grade HEPA-13 filter with activated carbon.",
         "features": [
             "Air quality monitoring — PM2.5, PM10, NO2, CO via laser-scattering sensors",
             "Water quality monitoring — TDS, pH, turbidity analysis",
@@ -50,7 +111,7 @@ projects = [
         "accent_light": "#a84f00", "accent_dark": "#ffc53d",
         "url": "https://c12tracker.gaiasentinel.online",
         "desc": "Study tracker for CBSE Class 9-12. Track what you've studied, what needs revision, and exam readiness.",
-        "long_desc": "Built this for myself first. I'm in Class 12 and keeping track of the syllabus across all subjects is a nightmare. Which chapters are done? What needs revision? How ready am I actually for the board exams?\n\nC12 Tracker answers all of that. Sign in with Google or email. Mark chapters as complete by subject. The app tracks revision cycles — it knows when you last reviewed something and nudges you before you forget. Your exam readiness shows up as a percentage broken down by subject, so you know exactly where you're weak.\n\nSimple dashboard, no bloat. Built with Flask and PostgreSQL. First month free for new users.",
+        "long_desc": "I built this for myself first. In Class 12 it is hard to keep track of the syllabus across every subject: which chapters are done, what needs revision, and how ready you are for the board exams.\n\nC12 Tracker answers all of that. Sign in with Google or email. Mark chapters as complete by subject. The app tracks revision cycles, so it knows when you last reviewed a chapter and reminds you before you forget it. Exam readiness is shown as a percentage for each subject, so weak areas are easy to spot.\n\nBuilt with Flask and PostgreSQL. First month free for new users.",
         "features": [
             "Google and email sign-in",
             "Chapter completion tracking by subject",
@@ -71,7 +132,7 @@ projects = [
         "accent_light": "#5a24e6", "accent_dark": "#b89cff",
         "url": "https://transfer.gaiasentinel.online",
         "desc": "Send files browser-to-browser. No server stores anything. AES-256 encrypted, peer-to-peer.",
-        "long_desc": "Every file transfer service uploads your file to their server first. We don't. Your file is AES-256 encrypted in your browser before it even leaves your device. The connection between sender and receiver is peer-to-peer through WebRTC — direct browser to browser. We literally cannot see your files.\n\nNo account needed for quick transfers. You get a word-pair code (like 'blue-elephant'), share it with the person you're sending to, they enter it, and the file transfers directly. If you want an account, you get a custom @username, contact list, and transfer history.\n\nThree modes: Guest (instant, no sign-up), Login (permanent code, history), Sign Up (free account, custom username).",
+        "long_desc": "Most file transfer services upload your file to their server first. Gaia Transfer does not. Your file is AES-256 encrypted in your browser before it even leaves your device. The connection between sender and receiver is peer-to-peer through WebRTC — direct from browser to browser, so we cannot see your files.\n\nNo account needed for quick transfers. You get a word-pair code (like 'blue-elephant'), share it with the person you're sending to, they enter it, and the file transfers directly. If you want an account, you get a custom @username, contact list, and transfer history.\n\nThree modes: Guest (instant, no sign-up), Login (permanent code, history), Sign Up (free account, custom username).",
         "features": [
             "AES-256 encryption — encrypted in-browser before leaving your device",
             "Peer-to-peer via WebRTC — no upload/download delay, no server storage",
@@ -92,7 +153,7 @@ projects = [
         "accent_light": "#d80e2f", "accent_dark": "#ffa8b7",
         "url": "https://music.arvindhan.com",
         "desc": "My own music streaming service: a native Android app and a web player, running on my home server.",
-        "long_desc": "I wanted Spotify-level polish on music I actually own, so I built it. Shxlxw Music runs on my home server: Navidrome holds the library, and a Node server in front of it handles accounts, playlists and casting. The web player lives at music.arvindhan.com.\n\nThe Android app is written in Kotlin with Jetpack Compose and Media3. It signs in with a username and password, streams from the server, shows synced lyrics you can tap to seek, and casts to a TV with Chromecast. It also speaks plain Subsonic, so it works with any Navidrome server, not just mine.",
+        "long_desc": "I wanted a polished streaming experience for music I own, so I built one. Shxlxw Music runs on my home server: Navidrome holds the library, and a Node server in front of it handles accounts, playlists and casting. The web player lives at music.arvindhan.com.\n\nThe Android app is written in Kotlin with Jetpack Compose and Media3. It signs in with a username and password, streams from the server, shows synced lyrics you can tap to seek, and casts to a TV with Chromecast. It also speaks plain Subsonic, so it works with any Navidrome server, not just mine.",
         "features": [
             "Native Android app — Kotlin, Jetpack Compose, Media3 playback",
             "Web player at music.arvindhan.com with a wide desktop layout",
@@ -146,7 +207,7 @@ projects = [
         "accent_light": "#0a3dd6", "accent_dark": "#7ba4ff",
         "url": "https://sandipani2.gaiasentinel.online",
         "desc": "Official website for my school. CBSE affiliated, Nursery to Grade XII.",
-        "long_desc": "My school needed a proper website and didn't have one. Sandipani Vidyalaya is a CBSE affiliated school (No. 1931521) in Chennai, run by SASTRA Trust. Nursery to Grade XII, with Science, Commerce, and Humanities streams at the senior secondary level.\n\nI built the full site with Abinaav: admissions page with 2026-27 registration, curriculum breakdown from PreKG to Senior Secondary, fee structure, faculty directory, events calendar, and the CBSE mandate documentation. The campus is 3220 m2 with dedicated science labs, computer labs, sports facilities, and performing arts studios.\n\nThe school motto is 'Gnanam Param Balam' — Knowledge is the Supreme Power. The site is live and the school actually uses it for admissions and communications.",
+        "long_desc": "My school did not have a proper website, so we built one. Sandipani Vidyalaya is a CBSE affiliated school (No. 1931521) in Chennai, run by SASTRA Trust. Nursery to Grade XII, with Science, Commerce, and Humanities streams at the senior secondary level.\n\nI developed the full site with Abinaav: admissions page with 2026-27 registration, curriculum breakdown from PreKG to Senior Secondary, fee structure, faculty directory, events calendar, and the CBSE mandate documentation. The campus is 3220 m2 with dedicated science labs, computer labs, sports facilities, and performing arts studios.\n\nThe school motto is 'Gnanam Param Balam' — Knowledge is the Supreme Power. The school uses the site for admissions and communications.",
         "features": [
             "Full admissions system for 2026-27 academic year",
             "Curriculum breakdown: PreKG, Primary (I-V), Middle (VI-VIII), Secondary (IX-X), Senior Sec (XI-XII)",
@@ -168,7 +229,7 @@ projects = [
         "accent_light": "#c80d28", "accent_dark": "#ff6478",
         "url": "https://srikrishnas.store",
         "desc": "Website for a silk and traditional fabrics showroom in Vadapalani, Chennai.",
-        "long_desc": "Sri Krishna Enterprises has been selling premium silks and traditional fabrics in Vadapalani since 1995. Family-run business, pure silk specialists. They had 2000+ blouse varieties and no online presence.\n\nI built them a site that actually shows what they have. The collection page showcases matching blouse materials, traditional silk sarees, and premium fabrics with real photos from the showroom. Located near Murugan Temple in Vadapalani, Chennai 600026. Contact info with WhatsApp integration, phone number, and Instagram link.\n\nThe design is clean — big hero image, collection categories (Tangilble Heritage with Touch, Craft, Space philosophy), and a full showroom address with Google Maps directions. Since 1995.",
+        "long_desc": "Sri Krishna Enterprises has been selling premium silks and traditional fabrics in Vadapalani since 1995. Family-run business, pure silk specialists. They had more than 2000 blouse varieties and no online presence.\n\nI designed and built a site that presents their range. The collection page showcases matching blouse materials, traditional silk sarees, and premium fabrics with real photos from the showroom. Located near Murugan Temple in Vadapalani, Chennai 600026. Contact info with WhatsApp integration, phone number, and Instagram link.\n\nThe design is clean: a large hero image, collection categories (Tangible Heritage, with its Touch, Craft and Space philosophy), and a full showroom address with Google Maps directions.",
         "features": [
             "Full collection showcase with 2000+ varieties",
             "Traditional silk sarees and blouse materials",
@@ -188,8 +249,8 @@ projects = [
         "color": "#00c9a0", "ink": "#04201a", "highlight": "#07463a",
         "accent_light": "#00705f", "accent_dark": "#2df2c4",
         "url": "https://deploy.gaiasentinel.online",
-        "desc": "The original deployment platform. Auto-detects your framework and gets you live.",
-        "long_desc": "This was the first version of our hosting platform, before Gaia Cloud. Same core idea: push your repo, auto-detect the framework, deploy in under 60 seconds. Six frameworks supported (Flask, Django, FastAPI, Express, Next.js, static HTML). Free PostgreSQL provisioning. Free subdomains.\n\nStill running. Some users prefer the simpler interface over Gaia Cloud. The comparison table still holds — faster deploy times than Render, no cold starts on free tier, resource isolation with cgroups, real-time deploy logs.",
+        "desc": "Our original deployment platform. It detects your framework and puts your app online.",
+        "long_desc": "This was the first version of our hosting platform, before Gaia Cloud. Same core idea: push your repo, auto-detect the framework, deploy in under 60 seconds. Six frameworks supported (Flask, Django, FastAPI, Express, Next.js, static HTML). Free PostgreSQL provisioning. Free subdomains.\n\nIt has a simpler interface than Gaia Cloud, with no cold starts on the free tier, resource isolation with cgroups and real-time deploy logs.",
         "features": [
             "Auto framework detection — 6 frameworks",
             "PostgreSQL provisioning in seconds",
@@ -265,6 +326,13 @@ skills = [
         "details": ["WebRTC for peer-to-peer file transfer (Gaia Transfer)", "Real-time dashboard updates via WebSocket", "Form validation and dynamic UI", "API integration and fetch calls"],
     },
     {
+        "name": "Kotlin", "slug": "kotlin", "cat": "Mobile",
+        "desc": "Native Android apps with Jetpack Compose.",
+        "long_desc": "I build native Android apps in Kotlin with Jetpack Compose. Shxlxw Music streams from my home server with Media3, and Astle Study brings chats, groups and voice calls to Android.",
+        "used_in": ["shxlxw-music", "astle-study"],
+        "details": ["Interfaces built in Jetpack Compose", "Media3 playback, synced lyrics and Chromecast (Shxlxw Music)", "Voice calls and screen sharing over WebRTC (Astle Study)", "Foreground services for incoming calls and messages"],
+    },
+    {
         "name": "ESP32", "slug": "esp32", "cat": "IoT",
         "desc": "Firmware, sensor integration, hardware.",
         "long_desc": "The ESP32 is the brain behind every Gaia Sentinel sensor node. I write firmware that reads from MQ-series gas sensors, TDS probes, and DHT22 temperature/humidity sensors. Data gets transmitted over WiFi or LoRaWAN to our backend.",
@@ -320,7 +388,7 @@ def index():
             "org": "Bridge The Gap Robotics",
             "title": "Secretary — Chennai Chapter",
             "badge": "Leadership",
-            "desc": "I run operations for the Chennai chapter — coordinating workshops, managing outreach, and getting more students hands-on with robotics. Bridge The Gap works to make robotics education accessible to students who wouldn't otherwise get the chance.",
+            "desc": "I run operations for the Chennai chapter: coordinating workshops, managing outreach and giving more students hands-on experience with robotics. Bridge The Gap works to make robotics education accessible to students who wouldn't otherwise get the chance.",
         },
         {
             "org": "Sandipani Vidyalaya",
@@ -331,20 +399,29 @@ def index():
     ]
     timeline = [
         {"year": "2025-26", "title": "Bridge The Gap Robotics — Chennai Chapter Secretary", "desc": "Running chapter operations, coordinating robotics workshops and outreach events across Chennai."},
-        {"year": "2025-26", "title": "Class 12", "desc": "Physics and math heavy. Building advanced prototypes, prepping for Olympiads."},
+        {"year": "2025-26", "title": "Class 12", "desc": "Focused on physics and mathematics, alongside prototyping and Olympiad preparation."},
         {"year": "2026", "title": "IITM Electronic Systems", "desc": "6-week course on circuit design, op-amps, and embedded logic."},
         {"year": "2025", "title": "IITM Data Science", "desc": "6-week course on statistics, ML basics, and Python analytics."},
         {"year": "2025", "title": "GAIA Sentinel — 1st Place", "desc": "Won the school project competition. The IoT drone project that started everything."},
-        {"year": "2023", "title": "Class 10 — 476/500", "desc": "Finished at Jawahar Vidyalaya with 95.2%. Strong base in physics and math."},
+        {"year": "2023", "title": "Class 10 — 476/500", "desc": "Completed at Jawahar Vidyalaya with 95.2%."},
     ]
     collaborators = [
         {"name": "Abinaav K", "url": "https://abinaavk.com"},
         {"name": "Gokul", "url": "https://gokul.gaiasentinel.online"},
     ]
+    person = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arvindhan",
+        "url": f"{SITE_URL}/",
+        "description": "Class 12 student in Chennai building IoT systems, web platforms and Android apps.",
+        "knowsAbout": ["Physics", "Internet of Things"] + [s["name"] for s in skills],
+        "sameAs": ["https://github.com/Arvindhan-A", "https://www.instagram.com/arvindwasfoundhere/"],
+    }
     return render_template('index.html',
         projects=projects, skills=skills, certs=certs,
         books=books, timeline=timeline, collaborators=collaborators,
-        roles=roles
+        roles=roles, person=person
     )
 
 
@@ -365,6 +442,24 @@ def skill_detail(slug):
     # Find projects that use this skill
     used_projects = [p for p in projects if p['slug'] in skill['used_in']]
     return render_template('skill.html', skill=skill, used_projects=used_projects, all_skills=skills)
+
+
+@app.route('/sitemap.xml')
+def sitemap():
+    paths = ["/"] + [f"/project/{p['slug']}" for p in projects] + [f"/skill/{s['slug']}" for s in skills]
+    urls = "".join(f"  <url><loc>{SITE_URL}{path}</loc></url>\n" for path in paths)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+    return Response(xml, mimetype="application/xml")
+
+
+@app.route('/robots.txt')
+def robots():
+    return Response(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", mimetype="text/plain")
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return render_template('404.html', noindex=True), 404
 
 
 if __name__ == '__main__':

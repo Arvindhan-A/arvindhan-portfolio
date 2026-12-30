@@ -31,7 +31,7 @@
                 <div class="used-grid">
                     {% for p in used_projects %}
                     <a href="/project/{{ p.slug }}" class="used-card">
-                        <img src="{{ url_for('static', filename=p.image) }}" alt="" loading="lazy">
+                        <img src="{{ url_for('static', filename=thumb(p.image)) }}" alt="" loading="lazy" decoding="async">
                         <span>{{ p.name }}</span>
                     </a>
                     {% endfor %}
