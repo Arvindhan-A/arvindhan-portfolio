@@ -71,7 +71,7 @@ projects = [
         "image": "img/gaiasentinel.webp",
         "color": "#067a4a", "ink": "#f3ffe9", "highlight": "#d2ff4d",
         "accent_light": "#03733f", "accent_dark": "#4dffa0",
-        "url": "https://gaiasentinel.online",
+        "url": "https://all.gaiake.com/project/gaia-sentinel",
         "cofounder": "Abinaav K (Founder & Head of Engineering)",
         "desc": "Environmental monitoring using IoT sensor networks. Custom hardware reads air and water quality in real time and sends an alert when a reading turns unsafe.",
         "long_desc": "Gaia Sentinel is an environmental intelligence platform we started as a school project. The idea was simple: conventional environmental monitoring is slow. Lab tests take 48-72 hours, and by the time contamination is confirmed the damage is done. We built sensor nodes that detect unsafe conditions in sub-second latency and alert you instantly.\n\nThe platform monitors PM2.5, PM10, NO2, carbon monoxide, TDS, pH, and water temperature. Data flows from hardware nodes through our Python/Flask backend into a real-time WebGL dashboard. We won first place at Robo Genesis in December 2025 for this.\n\nRight now we're working on a HEPA Purification Node — it doesn't just measure pollution, it actively cleans the air when thresholds are crossed. 100 cubic meters per hour, industrial-grade HEPA-13 filter with activated carbon.",
@@ -109,7 +109,7 @@ projects = [
         "image": "img/studytracker.webp",
         "color": "#ffb81c", "ink": "#1d1405", "highlight": "#8f1d00",
         "accent_light": "#a84f00", "accent_dark": "#ffc53d",
-        "url": "https://c12tracker.gaiasentinel.online",
+        "url": "https://c12tracker.gaiake.com",
         "desc": "Study tracker for CBSE Class 9-12. Track what you've studied, what needs revision, and exam readiness.",
         "long_desc": "I built this for myself first. In Class 12 it is hard to keep track of the syllabus across every subject: which chapters are done, what needs revision, and how ready you are for the board exams.\n\nC12 Tracker answers all of that. Sign in with Google or email. Mark chapters as complete by subject. The app tracks revision cycles, so it knows when you last reviewed a chapter and reminds you before you forget it. Exam readiness is shown as a percentage for each subject, so weak areas are easy to spot.\n\nBuilt with Flask and PostgreSQL. First month free for new users.",
         "features": [
@@ -130,7 +130,7 @@ projects = [
         "image": "img/transfer.webp",
         "color": "#5a24e6", "ink": "#ffffff", "highlight": "#ffb3ec",
         "accent_light": "#5a24e6", "accent_dark": "#b89cff",
-        "url": "https://transfer.gaiasentinel.online",
+        "url": "https://transfer.gaiake.com",
         "desc": "Send files browser-to-browser. No server stores anything. AES-256 encrypted, peer-to-peer.",
         "long_desc": "Most file transfer services upload your file to their server first. Gaia Transfer does not. Your file is AES-256 encrypted in your browser before it even leaves your device. The connection between sender and receiver is peer-to-peer through WebRTC — direct from browser to browser, so we cannot see your files.\n\nNo account needed for quick transfers. You get a word-pair code (like 'blue-elephant'), share it with the person you're sending to, they enter it, and the file transfers directly. If you want an account, you get a custom @username, contact list, and transfer history.\n\nThree modes: Guest (instant, no sign-up), Login (permanent code, history), Sign Up (free account, custom username).",
         "features": [
@@ -205,7 +205,7 @@ projects = [
         "image": "img/sandipani.webp",
         "color": "#0a3dd6", "ink": "#ffffff", "highlight": "#ffdc4d",
         "accent_light": "#0a3dd6", "accent_dark": "#7ba4ff",
-        "url": "https://sandipani2.gaiasentinel.online",
+        "url": "https://sandipani2.gaiake.com",
         "desc": "Official website for my school. CBSE affiliated, Nursery to Grade XII.",
         "long_desc": "My school did not have a proper website, so we built one. Sandipani Vidyalaya is a CBSE affiliated school (No. 1931521) in Chennai, run by SASTRA Trust. Nursery to Grade XII, with Science, Commerce, and Humanities streams at the senior secondary level.\n\nI developed the full site with Abinaav: admissions page with 2026-27 registration, curriculum breakdown from PreKG to Senior Secondary, fee structure, faculty directory, events calendar, and the CBSE mandate documentation. The campus is 3220 m2 with dedicated science labs, computer labs, sports facilities, and performing arts studios.\n\nThe school motto is 'Gnanam Param Balam' — Knowledge is the Supreme Power. The school uses the site for admissions and communications.",
         "features": [
@@ -248,7 +248,7 @@ projects = [
         "image": "img/deploy.webp",
         "color": "#00c9a0", "ink": "#04201a", "highlight": "#07463a",
         "accent_light": "#00705f", "accent_dark": "#2df2c4",
-        "url": "https://deploy.gaiasentinel.online",
+        "url": "https://deploy.gaiake.com",
         "desc": "Our original deployment platform. It detects your framework and puts your app online.",
         "long_desc": "This was the first version of our hosting platform, before Gaia Cloud. Same core idea: push your repo, auto-detect the framework, deploy in under 60 seconds. Six frameworks supported (Flask, Django, FastAPI, Express, Next.js, static HTML). Free PostgreSQL provisioning. Free subdomains.\n\nIt has a simpler interface than Gaia Cloud, with no cold starts on the free tier, resource isolation with cgroups and real-time deploy logs.",
         "features": [

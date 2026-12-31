@@ -85,7 +85,7 @@
       "description": "Study progress tracker for Class 12 students with syllabus coverage, mock test analytics, performance trends, and weak area predictions for board exam preparation.",
       "tech": ["React", "Flask", "Chart.js", "PostgreSQL", "OpenAI"],
       "achievements": "CLASS 12 CBSE",
-      "url": "https://c12tracker.gaiasentinel.online"
+      "url": "https://c12tracker.gaiake.com"
     },
     {
       "title": "Gaia Sentinel",
@@ -93,7 +93,7 @@
       "description": "Core environmental monitoring hub with ESP32 sensor integration, real-time dashboards, cloud telemetry, and sub-second pollution alerts.",
       "tech": ["ESP32", "MicroPython", "Flask", "PostgreSQL", "SocketIO"],
       "achievements": "1ST PLACE WINNER",
-      "url": "https://gaiasentinel.online"
+      "url": "https://all.gaiake.com/project/gaia-sentinel"
     },
     {
       "title": "Hey Gaia",
@@ -101,7 +101,7 @@
       "description": "Raspberry Pi-powered voice assistant for smart home control with natural language processing, GAIA sensor integration, and custom automation routines.",
       "tech": ["Raspberry Pi", "Whisper", "OpenAI", "Flask", "MQTT", "HomeAssistant"],
       "achievements": "VOICE AI ASSISTANT",
-      "url": "https://heygaia.gaiasentinel.online"
+      "url": "https://all.gaiake.com/project/hey-gaia"
     },
     {
       "title": "Shxlxw Music",
@@ -117,7 +117,7 @@
       "description": "Universal app deployment platform supporting Flask/Django/Node.js with one-click Docker deploys, auto-scaling, and Gaia Sentinel monitoring integration.",
       "tech": ["Docker", "Kubernetes", "Flask", "Nginx", "Traefik", "Prometheus"],
       "achievements": "SELF-HOSTED APPS",
-      "url": "https://deploy.gaiasentinel.online"
+      "url": "https://deploy.gaiake.com"
     },
     {
       "title": "Sandipani Vidyalaya",
@@ -125,7 +125,7 @@
       "description": "Complete school website rebuild with parent portals, teacher dashboards, attendance tracking, homework assignments, and fee management.",
       "tech": ["Django", "PostgreSQL", "React", "PushNotifications", "EmailJS"],
       "achievements": "V2 REBUILD",
-      "url": "https://sandipani2.gaiasentinel.online"
+      "url": "https://sandipani2.gaiake.com"
     },
     {
       "title": "Sri Krishna's Store",
@@ -141,7 +141,7 @@
       "description": "Fast, secure file transfer optimized for GAIA sensor datasets with resumable uploads, end-to-end encryption, and transfer analytics.",
       "tech": ["Node.js", "SocketIO", "Multer", "AWS S3", "CryptoJS"],
       "achievements": "HIGH-SPEED GAIA",
-      "url": "https://transfer.gaiasentinel.online"
+      "url": "https://transfer.gaiake.com"
     }
   ],
   "library": [
