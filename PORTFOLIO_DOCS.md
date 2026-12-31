@@ -182,21 +182,21 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
    - Description: Study progress tracker for Class 12 students with syllabus coverage, mock test analytics, performance trends, and weak area predictions for board exam preparation.
    - Tech: React, Flask, Chart.js, PostgreSQL, OpenAI
    - Achievements: CLASS 12 CBSE
-   - URL: https://c12tracker.gaiasentinel.online
+   - URL: https://c12tracker.gaiake.com
 
 2. **Gaia Sentinel**
    - Category: IoT Platform
    - Description: Core environmental monitoring hub with ESP32 sensor integration, real-time dashboards, cloud telemetry, and sub-second pollution alerts.
    - Tech: ESP32, MicroPython, Flask, PostgreSQL, SocketIO
    - Achievements: 1ST PLACE WINNER
-   - URL: https://gaiasentinel.online
+   - URL: https://all.gaiake.com/project/gaia-sentinel
 
 3. **Hey Gaia**
    - Category: Smart Home
    - Description: Raspberry Pi-powered voice assistant for smart home control with natural language processing, GAIA sensor integration, and custom automation routines.
    - Tech: Raspberry Pi, Whisper, OpenAI, Flask, MQTT, HomeAssistant
    - Achievements: VOICE AI ASSISTANT
-   - URL: https://heygaia.gaiasentinel.online
+   - URL: https://all.gaiake.com/project/hey-gaia
 
 4. **Shxlxw Music**
    - Category: Music Platform
@@ -210,14 +210,14 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
    - Description: Universal app deployment platform supporting Flask/Django/Node.js with one-click Docker deploys, auto-scaling, and Gaia Sentinel monitoring integration.
    - Tech: Docker, Kubernetes, Flask, Nginx, Traefik, Prometheus
    - Achievements: SELF-HOSTED APPS
-   - URL: https://deploy.gaiasentinel.online
+   - URL: https://deploy.gaiake.com
 
 6. **Sandipani Vidyalaya**
    - Category: School Management
    - Description: Complete school website rebuild with parent portals, teacher dashboards, attendance tracking, homework assignments, and fee management.
    - Tech: Django, PostgreSQL, React, PushNotifications, EmailJS
    - Achievements: V2 REBUILD
-   - URL: https://sandipani2.gaiasentinel.online
+   - URL: https://sandipani2.gaiake.com
 
 7. **Sri Krishna's Store**
    - Category: Business Management
@@ -231,7 +231,7 @@ My journey began with a curiosity about the fundamental laws of the universe. Th
    - Description: Fast, secure file transfer optimized for GAIA sensor datasets with resumable uploads, end-to-end encryption, and transfer analytics.
    - Tech: Node.js, SocketIO, Multer, AWS S3, CryptoJS
    - Achievements: HIGH-SPEED GAIA
-   - URL: https://transfer.gaiasentinel.online
+   - URL: https://transfer.gaiake.com
 
 ---
 
